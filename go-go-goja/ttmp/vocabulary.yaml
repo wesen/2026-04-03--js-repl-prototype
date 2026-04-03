@@ -1,0 +1,50 @@
+topics:
+    - slug: goja
+      description: Goja JavaScript runtime
+    - slug: analysis
+      description: Analysis-focused documentation
+    - slug: migration
+      description: Migration planning and execution
+    - slug: tooling
+      description: Developer tooling and utilities
+    - slug: go
+      description: Go language
+    - slug: tui
+      description: Terminal user interfaces
+    - slug: inspector
+      description: Inspector tooling and workflows
+    - slug: refactor
+      description: Codebase refactor and cleanup work
+    - slug: ui
+      description: User interface work
+    - slug: architecture
+      description: Architecture and design structure work
+    - slug: bobatea
+      description: Bobatea reusable TUI components and frameworks
+    - slug: repl
+      description: Read-eval-print loop interfaces and behavior
+    - slug: security
+      description: Security-focused engineering work such as trust boundaries, validation, and policy enforcement.
+    - slug: js-bindings
+      description: JavaScript-facing bindings and interop topics
+    - slug: glazed
+      description: Glazed command and CLI framework topics
+    - slug: plugins
+      description: Runtime plugin loading, plugin authoring, and plugin integration work.
+    - slug: documentation
+      description: Documentation systems, help content, and doc-access surfaces.
+    - slug: review
+      description: Review-oriented analysis, cleanup, and branch handoff documentation.
+docTypes:
+    - slug: index
+      description: Ticket index documents
+    - slug: reference
+      description: Reference material
+intent:
+    - slug: long-term
+      description: Long-term maintainable documentation
+status:
+    - slug: active
+      description: Active in-progress ticket
+    - slug: complete
+      description: Completed ticket
