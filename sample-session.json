@@ -1,0 +1,795 @@
+{
+  "snapshot": {
+    "summary": {
+      "sessionId": "sample",
+      "createdAt": "2026-04-03T12:23:05.914Z",
+      "updatedAt": "2026-04-03T12:23:05.962Z",
+      "cellCount": 3,
+      "bindingCount": 4,
+      "scopeBindingCount": 3,
+      "runtimeGlobalCount": 1
+    },
+    "bindings": [
+      {
+        "name": "Greeter",
+        "origin": "session-scope",
+        "declaredKind": "class",
+        "currentType": "function",
+        "preview": "[class Greeter]",
+        "constructorName": "Function",
+        "firstDefinedCell": 1,
+        "lastDefinedCell": 1,
+        "writeCount": 0,
+        "obtainedBy": [
+          "rewrite-helper",
+          "runtime snapshot"
+        ]
+      },
+      {
+        "name": "counter",
+        "origin": "session-scope",
+        "declaredKind": "const",
+        "currentType": "number",
+        "preview": "5",
+        "constructorName": "Number",
+        "firstDefinedCell": 1,
+        "lastDefinedCell": 2,
+        "writeCount": 0,
+        "obtainedBy": [
+          "rewrite-helper",
+          "runtime snapshot"
+        ]
+      },
+      {
+        "name": "inc",
+        "origin": "session-scope",
+        "declaredKind": "function",
+        "currentType": "function",
+        "preview": "[Function: inc]",
+        "constructorName": "Function",
+        "firstDefinedCell": 1,
+        "lastDefinedCell": 1,
+        "writeCount": 0,
+        "obtainedBy": [
+          "rewrite-helper",
+          "runtime snapshot"
+        ]
+      },
+      {
+        "name": "leak",
+        "origin": "runtime-global",
+        "declaredKind": "runtime-global",
+        "currentType": "number",
+        "preview": "50",
+        "constructorName": "Number",
+        "firstDefinedCell": 3,
+        "lastDefinedCell": 3,
+        "writeCount": 0,
+        "obtainedBy": [
+          "runtime global diff"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "cellId": 1,
+        "createdAt": "2026-04-03T12:23:05.956Z",
+        "success": true,
+        "sourcePreview": "const counter = 1; function inc(step = 1) { return counter + step; } class Greeter { constructor(name) { this.name = nam",
+        "resultPreview": "{ next: 3, message: 'hi prototype' }",
+        "error": null,
+        "declarationCount": 3,
+        "referenceCount": 5
+      },
+      {
+        "cellId": 2,
+        "createdAt": "2026-04-03T12:23:05.959Z",
+        "success": true,
+        "sourcePreview": "const counter = 5; counter",
+        "resultPreview": "5",
+        "error": null,
+        "declarationCount": 1,
+        "referenceCount": 1
+      },
+      {
+        "cellId": 3,
+        "createdAt": "2026-04-03T12:23:05.962Z",
+        "success": true,
+        "sourcePreview": "leak = counter * 10; leak",
+        "resultPreview": "50",
+        "error": null,
+        "declarationCount": 0,
+        "referenceCount": 3
+      }
+    ],
+    "latestCellId": 3
+  },
+  "latestCell": {
+    "cellId": 3,
+    "createdAt": "2026-04-03T12:23:05.962Z",
+    "source": "leak = counter * 10; leak",
+    "static": {
+      "summary": {
+        "topLevelStatementCount": 2,
+        "declarationCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "referenceCount": 3,
+        "scopeCount": 1,
+        "diagnosticCount": 0,
+        "unsupportedCount": 0
+      },
+      "diagnostics": [],
+      "topLevelStatements": [
+        {
+          "kind": "ExpressionStatement",
+          "text": "leak = counter * 10;",
+          "span": {
+            "start": {
+              "offset": 35,
+              "line": 1,
+              "col": 1
+            },
+            "end": {
+              "offset": 55,
+              "line": 1,
+              "col": 21
+            }
+          },
+          "obtainedBy": [
+            "typescript.SourceFile.statements"
+          ]
+        },
+        {
+          "kind": "ExpressionStatement",
+          "text": "leak",
+          "span": {
+            "start": {
+              "offset": 56,
+              "line": 1,
+              "col": 22
+            },
+            "end": {
+              "offset": 60,
+              "line": 1,
+              "col": 26
+            }
+          },
+          "obtainedBy": [
+            "typescript.SourceFile.statements"
+          ]
+        }
+      ],
+      "declarations": [],
+      "functions": [],
+      "classes": [],
+      "references": [
+        {
+          "name": "leak",
+          "span": {
+            "start": {
+              "offset": 35,
+              "line": 1,
+              "col": 1
+            },
+            "end": {
+              "offset": 39,
+              "line": 1,
+              "col": 5
+            }
+          },
+          "parentKind": "BinaryExpression",
+          "access": "write",
+          "obtainedBy": [
+            "checker.getSymbolAtLocation"
+          ],
+          "resolved": null
+        },
+        {
+          "name": "counter",
+          "span": {
+            "start": {
+              "offset": 42,
+              "line": 1,
+              "col": 8
+            },
+            "end": {
+              "offset": 49,
+              "line": 1,
+              "col": 15
+            }
+          },
+          "parentKind": "BinaryExpression",
+          "access": "read",
+          "obtainedBy": [
+            "checker.getSymbolAtLocation"
+          ],
+          "resolved": {
+            "key": "session-prelude:counter@17",
+            "name": "counter",
+            "flags": 1,
+            "flagsText": "FunctionScopedVariable",
+            "origin": "session-prelude",
+            "declarationKind": "var",
+            "declaredAt": {
+              "start": {
+                "offset": 17,
+                "line": 1,
+                "col": 5
+              },
+              "end": {
+                "offset": 24,
+                "line": 1,
+                "col": 12
+              }
+            }
+          }
+        },
+        {
+          "name": "leak",
+          "span": {
+            "start": {
+              "offset": 56,
+              "line": 1,
+              "col": 22
+            },
+            "end": {
+              "offset": 60,
+              "line": 1,
+              "col": 26
+            }
+          },
+          "parentKind": "ExpressionStatement",
+          "access": "read",
+          "obtainedBy": [
+            "checker.getSymbolAtLocation"
+          ],
+          "resolved": null
+        }
+      ],
+      "groupedReferences": [
+        {
+          "symbol": {
+            "key": "session-prelude:counter@17",
+            "name": "counter",
+            "flags": 1,
+            "flagsText": "FunctionScopedVariable",
+            "origin": "session-prelude",
+            "declarationKind": "var",
+            "declaredAt": {
+              "start": {
+                "offset": 17,
+                "line": 1,
+                "col": 5
+              },
+              "end": {
+                "offset": 24,
+                "line": 1,
+                "col": 12
+              }
+            }
+          },
+          "uses": [
+            {
+              "name": "counter",
+              "span": {
+                "start": {
+                  "offset": 42,
+                  "line": 1,
+                  "col": 8
+                },
+                "end": {
+                  "offset": 49,
+                  "line": 1,
+                  "col": 15
+                }
+              },
+              "access": "read"
+            }
+          ],
+          "useCount": 1
+        }
+      ],
+      "scopes": [
+        {
+          "id": 1,
+          "parentId": null,
+          "kind": "global",
+          "nodeKind": "SourceFile",
+          "span": {
+            "start": {
+              "offset": 35,
+              "line": 1,
+              "col": 1
+            },
+            "end": {
+              "offset": 60,
+              "line": 1,
+              "col": 26
+            }
+          },
+          "locals": [
+            {
+              "key": "session-prelude:counter@17",
+              "name": "counter",
+              "flags": 1,
+              "flagsText": "FunctionScopedVariable",
+              "origin": "session-prelude",
+              "declarationKind": "var",
+              "declaredAt": {
+                "start": {
+                  "offset": 17,
+                  "line": 1,
+                  "col": 5
+                },
+                "end": {
+                  "offset": 24,
+                  "line": 1,
+                  "col": 12
+                }
+              }
+            },
+            {
+              "key": "session-prelude:Greeter@4",
+              "name": "Greeter",
+              "flags": 1,
+              "flagsText": "FunctionScopedVariable",
+              "origin": "session-prelude",
+              "declarationKind": "var",
+              "declaredAt": {
+                "start": {
+                  "offset": 4,
+                  "line": 1,
+                  "col": 5
+                },
+                "end": {
+                  "offset": 11,
+                  "line": 1,
+                  "col": 12
+                }
+              }
+            },
+            {
+              "key": "session-prelude:inc@30",
+              "name": "inc",
+              "flags": 1,
+              "flagsText": "FunctionScopedVariable",
+              "origin": "session-prelude",
+              "declarationKind": "var",
+              "declaredAt": {
+                "start": {
+                  "offset": 30,
+                  "line": 1,
+                  "col": 5
+                },
+                "end": {
+                  "offset": 33,
+                  "line": 1,
+                  "col": 8
+                }
+              }
+            }
+          ],
+          "obtainedBy": [
+            "typescript binder node.locals"
+          ]
+        }
+      ],
+      "astTree": {
+        "kind": "SourceFile",
+        "span": {
+          "start": {
+            "line": 1,
+            "col": 1,
+            "offset": 0
+          },
+          "end": {
+            "offset": 60,
+            "line": 1,
+            "col": 26
+          }
+        },
+        "text": "<snippet>",
+        "childCount": 2,
+        "children": [
+          {
+            "kind": "ExpressionStatement",
+            "span": {
+              "start": {
+                "offset": 35,
+                "line": 1,
+                "col": 1
+              },
+              "end": {
+                "offset": 55,
+                "line": 1,
+                "col": 21
+              }
+            },
+            "text": "leak = counter * 10;",
+            "childCount": 1,
+            "children": [
+              {
+                "kind": "BinaryExpression",
+                "span": {
+                  "start": {
+                    "offset": 35,
+                    "line": 1,
+                    "col": 1
+                  },
+                  "end": {
+                    "offset": 54,
+                    "line": 1,
+                    "col": 20
+                  }
+                },
+                "text": "leak = counter * 10",
+                "childCount": 3,
+                "children": [
+                  {
+                    "kind": "Identifier",
+                    "span": {
+                      "start": {
+                        "offset": 35,
+                        "line": 1,
+                        "col": 1
+                      },
+                      "end": {
+                        "offset": 39,
+                        "line": 1,
+                        "col": 5
+                      }
+                    },
+                    "text": "leak",
+                    "childCount": 0,
+                    "children": []
+                  },
+                  {
+                    "kind": "FirstAssignment",
+                    "span": {
+                      "start": {
+                        "offset": 40,
+                        "line": 1,
+                        "col": 6
+                      },
+                      "end": {
+                        "offset": 41,
+                        "line": 1,
+                        "col": 7
+                      }
+                    },
+                    "text": "=",
+                    "childCount": 0,
+                    "children": []
+                  },
+                  {
+                    "kind": "BinaryExpression",
+                    "span": {
+                      "start": {
+                        "offset": 42,
+                        "line": 1,
+                        "col": 8
+                      },
+                      "end": {
+                        "offset": 54,
+                        "line": 1,
+                        "col": 20
+                      }
+                    },
+                    "text": "counter * 10",
+                    "childCount": 3,
+                    "children": [
+                      {
+                        "kind": "Identifier",
+                        "span": {
+                          "start": {
+                            "offset": 42,
+                            "line": 1,
+                            "col": 8
+                          },
+                          "end": {
+                            "offset": 49,
+                            "line": 1,
+                            "col": 15
+                          }
+                        },
+                        "text": "counter",
+                        "childCount": 0,
+                        "children": []
+                      },
+                      {
+                        "kind": "AsteriskToken",
+                        "span": {
+                          "start": {
+                            "offset": 50,
+                            "line": 1,
+                            "col": 16
+                          },
+                          "end": {
+                            "offset": 51,
+                            "line": 1,
+                            "col": 17
+                          }
+                        },
+                        "text": "*",
+                        "childCount": 0,
+                        "children": []
+                      },
+                      {
+                        "kind": "FirstLiteralToken",
+                        "span": {
+                          "start": {
+                            "offset": 52,
+                            "line": 1,
+                            "col": 18
+                          },
+                          "end": {
+                            "offset": 54,
+                            "line": 1,
+                            "col": 20
+                          }
+                        },
+                        "text": "10",
+                        "childCount": 0,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "ExpressionStatement",
+            "span": {
+              "start": {
+                "offset": 56,
+                "line": 1,
+                "col": 22
+              },
+              "end": {
+                "offset": 60,
+                "line": 1,
+                "col": 26
+              }
+            },
+            "text": "leak",
+            "childCount": 1,
+            "children": [
+              {
+                "kind": "Identifier",
+                "span": {
+                  "start": {
+                    "offset": 56,
+                    "line": 1,
+                    "col": 22
+                  },
+                  "end": {
+                    "offset": 60,
+                    "line": 1,
+                    "col": 26
+                  }
+                },
+                "text": "leak",
+                "childCount": 0,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "unsupported": [],
+      "prelude": {
+        "lineCount": 3,
+        "statementCount": 3,
+        "text": "var Greeter;\nvar counter;\nvar inc;\n"
+      },
+      "provenance": [
+        {
+          "category": "static-analysis",
+          "method": "TypeScript parser",
+          "detail": "Created a SourceFile for the submitted snippet and collected parse diagnostics."
+        },
+        {
+          "category": "static-analysis",
+          "method": "TypeScript checker",
+          "detail": "Resolved identifier references with checker.getSymbolAtLocation against a synthetic prelude containing current session bindings."
+        },
+        {
+          "category": "static-analysis",
+          "method": "Binder locals",
+          "detail": "Collected visible scope bindings from node.locals on SourceFile/function/block-like nodes."
+        }
+      ]
+    },
+    "transform": {
+      "executableSource": "\n(async (__replScope, __replHelpers) => {\n  with (__replHelpers.scopeProxy) {\n    leak = counter * 10;\n    return (leak);\n  }\n})(globalThis.__replScope, globalThis.__replHelpers)\n",
+      "rewrites": [],
+      "parseDiagnostics": [],
+      "unsupported": [],
+      "provenance": [
+        {
+          "category": "rewrite",
+          "method": "Top-level declaration transformer",
+          "detail": "Rewrote top-level var/let/const/function/class declarations into helper-backed session assignments to avoid redeclaration collisions between cells."
+        },
+        {
+          "category": "rewrite",
+          "method": "Async wrapper",
+          "detail": "Wrapped each cell in an async IIFE plus a with(scopeProxy) block so top-level await works and previous session bindings remain readable by bare identifier."
+        }
+      ]
+    },
+    "execution": {
+      "status": "ok",
+      "durationMs": 0.135652,
+      "console": [],
+      "result": {
+        "type": "number",
+        "preview": "50"
+      },
+      "error": null
+    },
+    "runtimeDiff": {
+      "addedBindings": [
+        {
+          "name": "leak",
+          "origin": "runtime-global",
+          "declaredKind": "runtime-global",
+          "currentType": "number",
+          "preview": "50",
+          "constructorName": "Number",
+          "firstDefinedCell": 3,
+          "lastDefinedCell": 3,
+          "writeCount": 0,
+          "obtainedBy": [
+            "runtime global diff"
+          ]
+        }
+      ],
+      "changedBindings": [],
+      "runtimeGlobals": {
+        "added": [
+          "leak"
+        ],
+        "removed": [],
+        "current": [
+          "leak"
+        ]
+      }
+    },
+    "sessionAfter": {
+      "sessionId": "sample",
+      "createdAt": "2026-04-03T12:23:05.914Z",
+      "updatedAt": "2026-04-03T12:23:05.962Z",
+      "cellCount": 3,
+      "bindingCount": 4,
+      "scopeBindingCount": 3,
+      "runtimeGlobalCount": 1
+    },
+    "provenance": [
+      {
+        "category": "static-analysis",
+        "method": "TypeScript parser",
+        "detail": "Created a SourceFile for the submitted snippet and collected parse diagnostics."
+      },
+      {
+        "category": "static-analysis",
+        "method": "TypeScript checker",
+        "detail": "Resolved identifier references with checker.getSymbolAtLocation against a synthetic prelude containing current session bindings."
+      },
+      {
+        "category": "static-analysis",
+        "method": "Binder locals",
+        "detail": "Collected visible scope bindings from node.locals on SourceFile/function/block-like nodes."
+      },
+      {
+        "category": "rewrite",
+        "method": "Top-level declaration transformer",
+        "detail": "Rewrote top-level var/let/const/function/class declarations into helper-backed session assignments to avoid redeclaration collisions between cells."
+      },
+      {
+        "category": "rewrite",
+        "method": "Async wrapper",
+        "detail": "Wrapped each cell in an async IIFE plus a with(scopeProxy) block so top-level await works and previous session bindings remain readable by bare identifier."
+      },
+      {
+        "category": "runtime",
+        "method": "vm.runInContext",
+        "detail": "Executed the transformed cell inside a persistent vm context."
+      },
+      {
+        "category": "runtime",
+        "method": "binding snapshot diff",
+        "detail": "Compared binding summaries before and after execution to surface new and changed session state."
+      }
+    ]
+  },
+  "bindingCounter": {
+    "name": "counter",
+    "origin": "session-scope",
+    "meta": {
+      "name": "counter",
+      "origin": "session-scope",
+      "firstDefinedCell": 1,
+      "firstDefinedAt": "2026-04-03T12:23:05.955Z",
+      "kind": "const",
+      "lastDefinedCell": 2,
+      "lastDefinedAt": "2026-04-03T12:23:05.959Z",
+      "writeCount": 0,
+      "declarations": [
+        {
+          "cellId": 1,
+          "at": "2026-04-03T12:23:05.955Z",
+          "kind": "const",
+          "info": {
+            "cellId": 1,
+            "stmtIndex": 0,
+            "declIndex": 0,
+            "name": "counter",
+            "line": 1,
+            "col": 1,
+            "endLine": 1,
+            "endCol": 19,
+            "sourceSnippet": "const counter = 1;",
+            "how": "top-level declaration rewrite"
+          },
+          "preview": "1",
+          "type": "number",
+          "source": "rewrite-helper"
+        },
+        {
+          "cellId": 2,
+          "at": "2026-04-03T12:23:05.959Z",
+          "kind": "const",
+          "info": {
+            "cellId": 2,
+            "stmtIndex": 0,
+            "declIndex": 0,
+            "name": "counter",
+            "line": 1,
+            "col": 1,
+            "endLine": 1,
+            "endCol": 19,
+            "sourceSnippet": "const counter = 5;",
+            "how": "top-level declaration rewrite"
+          },
+          "preview": "5",
+          "type": "number",
+          "source": "rewrite-helper"
+        }
+      ]
+    },
+    "value": {
+      "type": "number",
+      "constructorName": "Number",
+      "preview": "5",
+      "primitive": 5,
+      "functionInfo": null,
+      "arrayInfo": null,
+      "mapInfo": null,
+      "setInfo": null,
+      "ownPropertyNames": [],
+      "ownPropertySymbols": [],
+      "ownDescriptors": [],
+      "prototypeChain": []
+    },
+    "provenance": [
+      {
+        "category": "runtime",
+        "method": "session scope lookup",
+        "detail": "Read the current value from the persistent session scope object."
+      },
+      {
+        "category": "runtime",
+        "method": "Object.getOwnPropertyDescriptors",
+        "detail": "Collected own property descriptor metadata without invoking getters."
+      },
+      {
+        "category": "runtime",
+        "method": "Object.getPrototypeOf loop",
+        "detail": "Walked the prototype chain to expose inherited surface area."
+      }
+    ]
+  }
+}

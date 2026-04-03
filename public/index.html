@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JS REPL Inspector Prototype</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>JS REPL Inspector Prototype</h1>
+        <p class="subtitle">
+          Persistent session REPL with static analysis, top-level declaration rewriting, runtime inspection, and provenance.
+        </p>
+      </div>
+      <div class="session-pill">
+        <span>Session</span>
+        <strong id="session-id">—</strong>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="left-column card">
+        <div class="section-header">
+          <h2>Evaluate cell</h2>
+          <div class="button-row">
+            <button id="run-btn">Run cell</button>
+            <button id="reset-btn" class="secondary">Reset session</button>
+            <button id="refresh-btn" class="secondary">Refresh snapshot</button>
+          </div>
+        </div>
+
+        <label class="label" for="source-input">Source</label>
+        <textarea id="source-input" spellcheck="false"></textarea>
+        <div class="hint">Ctrl/Cmd + Enter runs the current cell.</div>
+
+        <div class="card nested">
+          <div class="section-header compact">
+            <h3>Latest result</h3>
+            <span id="execution-status" class="status neutral">idle</span>
+          </div>
+          <div id="latest-result" class="mono"></div>
+        </div>
+
+        <div class="card nested">
+          <div class="section-header compact">
+            <h3>History</h3>
+            <span id="history-count" class="muted">0 cells</span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="right-column card">
+        <div class="tabbar">
+          <button class="tab active" data-tab="snapshot">Session</button>
+          <button class="tab" data-tab="cell">Latest cell</button>
+          <button class="tab" data-tab="ast">AST</button>
+          <button class="tab" data-tab="scopes">Scopes</button>
+          <button class="tab" data-tab="transform">Transform</button>
+          <button class="tab" data-tab="binding">Binding</button>
+        </div>
+
+        <section id="tab-snapshot" class="tab-panel active">
+          <div id="session-summary"></div>
+          <div class="section-header compact top-gap">
+            <h3>Current bindings</h3>
+            <span class="muted">Click a row for runtime detail.</span>
+          </div>
+          <div id="bindings-table"></div>
+        </section>
+
+        <section id="tab-cell" class="tab-panel">
+          <div id="cell-summary"></div>
+          <div id="diagnostics-block"></div>
+          <div id="declarations-block"></div>
+          <div id="references-block"></div>
+          <div id="runtime-diff-block"></div>
+          <div id="provenance-block"></div>
+        </section>
+
+        <section id="tab-ast" class="tab-panel">
+          <div class="section-header compact">
+            <h3>AST outline</h3>
+            <span class="muted">TypeScript parser view of the current cell.</span>
+          </div>
+          <pre id="ast-view" class="mono tree-view"></pre>
+        </section>
+
+        <section id="tab-scopes" class="tab-panel">
+          <div class="section-header compact">
+            <h3>Scopes</h3>
+            <span class="muted">Binder locals and checker-resolved references.</span>
+          </div>
+          <div id="scope-view"></div>
+        </section>
+
+        <section id="tab-transform" class="tab-panel">
+          <div id="transform-summary"></div>
+          <div class="section-header compact top-gap">
+            <h3>Transformed source</h3>
+            <span class="muted">This is what executes in the persistent session.</span>
+          </div>
+          <pre id="transform-view" class="mono code-view"></pre>
+        </section>
+
+        <section id="tab-binding" class="tab-panel">
+          <div class="section-header compact">
+            <h3>Selected binding</h3>
+            <span id="binding-name" class="muted">none selected</span>
+          </div>
+          <div id="binding-detail"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
